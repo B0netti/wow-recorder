@@ -1,0 +1,36 @@
+name: Forever BG test build
+on:
+  push:
+    branches: [forever-bg-test-7.17.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node forever-smoke.cjs
+      - run: npm run build
+      - name: Package standalone test folder
+        run: |
+          npm pkg delete build.win.signtoolOptions
+          npm pkg set build.productName=WarcraftRecorderForeverTest build.appId=org.WarcraftRecorder.ForeverTest
+          npm --prefix release/app pkg set productName=WarcraftRecorderForeverTest
+          npx --no-install electron-builder build --win --dir --x64 --publish never
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path release/build/win-unpacked/WarcraftRecorderForeverTest.exe)) { throw 'Test executable missing' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WarcraftRecorder-Forever-Test-7.17.0
+          path: release/build/win-unpacked/
+          if-no-files-found: error
+          retention-days: 14

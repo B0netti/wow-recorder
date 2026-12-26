@@ -294,7 +294,7 @@ const createWindow = async () => {
 
   // Runs the auto-updater, which checks GitHub for new releases
   // and will prompt the user if any are available.
-  new AppUpdater(window);
+  // Keep the local Forever test build on its patched version.
 
   // Infrequently polls the API to detect the start of a new retail season,
   // and triggers a dialog to notify the user if it does.
