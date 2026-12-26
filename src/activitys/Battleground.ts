@@ -1,7 +1,11 @@
 import { Flavour, Metadata } from 'main/types';
 import { Language, Phrase } from '../localisation/phrases';
 import { getLocalePhrase } from '../localisation/translations';
-import { classicBattlegrounds, retailBattlegrounds } from '../main/constants';
+import {
+  classicBattlegrounds,
+  foreverBattlegrounds,
+  retailBattlegrounds,
+} from '../main/constants';
 import { VideoCategory } from '../types/VideoCategory';
 import Activity from './Activity';
 import { app } from 'electron';
@@ -24,6 +28,10 @@ export default class Battleground extends Activity {
   get battlegroundName(): string {
     if (!this.zoneID) {
       throw new Error("zoneID not set, can't get battleground name");
+    }
+
+    if (this.flavour === Flavour.Forever && foreverBattlegrounds[this.zoneID]) {
+      return foreverBattlegrounds[this.zoneID];
     }
 
     const isRetailBattleground = Object.prototype.hasOwnProperty.call(

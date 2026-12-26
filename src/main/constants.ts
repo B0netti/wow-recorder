@@ -151,6 +151,14 @@ const classicBattlegrounds: NumberKeyToStringValueMapType = {
   489: 'Warsong Gulch',
 };
 
+// Preserve existing Forever matches and include its distinct instance IDs.
+// ZONE_CHANGE reports instance IDs, not UI map IDs.
+const foreverBattlegrounds: NumberKeyToStringValueMapType = {
+  ...retailBattlegrounds,
+  529: classicBattlegrounds[529],
+  2997: 'Darkspear Islands',
+};
+
 /**
  * Retail arenas by ID.
  */
@@ -1204,6 +1212,7 @@ const dungeonEncounters: NumberKeyToStringValueMapType = {
 const instanceNamesByZoneId: NumberKeyToStringValueMapType = {
   ...retailBattlegrounds,
   ...classicBattlegrounds,
+  ...foreverBattlegrounds,
   ...retailArenas,
   ...classicArenas,
   ...dungeonsByZoneId,
@@ -1264,6 +1273,7 @@ const zones: NumberKeyToStringValueMapType = {
   ...raidEncountersById,
   ...retailBattlegrounds,
   ...classicBattlegrounds,
+  ...foreverBattlegrounds,
   ...dungeonsByZoneId,
 };
 
@@ -2083,6 +2093,7 @@ export {
   raidEncountersById,
   retailBattlegrounds,
   classicBattlegrounds,
+  foreverBattlegrounds,
   dungeonsByMapId,
   dungeonsByZoneId,
   instanceNamesByZoneId,

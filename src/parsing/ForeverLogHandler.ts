@@ -1,5 +1,5 @@
 import Combatant from '../main/Combatant';
-import { retailBattlegrounds, retailUniqueSpecSpells } from '../main/constants';
+import { foreverBattlegrounds, retailUniqueSpecSpells } from '../main/constants';
 import LogHandler from './LogHandler';
 import Battleground from '../activitys/Battleground';
 import { Flavour } from '../main/types';
@@ -60,7 +60,7 @@ export default class ForeverLogHandler extends LogHandler {
     const zoneID = parseInt(line.arg(1), 10);
 
     const isZoneBG = Object.prototype.hasOwnProperty.call(
-      retailBattlegrounds,
+      foreverBattlegrounds,
       zoneID,
     );
 
